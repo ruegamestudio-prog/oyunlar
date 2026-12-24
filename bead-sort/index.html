@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>Bead Sort: Mosaic Master · Rue Games Test Odası</title>
+<link rel="icon" href="/img/favicon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #0e1220; color: #f3ead8; font-family: "Segoe UI", system-ui, sans-serif; overflow: hidden; touch-action: none; }
+  #frame { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #000; box-shadow: 0 0 0 1px #2a3148, 0 20px 60px rgba(0,0,0,.6); }
+  #unity-canvas { width: 100%; height: 100%; display: block; outline: none; }
+  #loader { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #0e1220; transition: opacity .4s; padding: 24px; text-align: center; }
+  #loader h1 { margin: 0; font-size: clamp(26px, 6vw, 44px); font-weight: 800; letter-spacing: .02em; }
+  #bar { width: min(380px, 76vw); height: 8px; border-radius: 4px; background: #1d2540; overflow: hidden; }
+  #fill { width: 0; height: 100%; background: #ff5c8a; transition: width .2s; }
+  #pct { font-variant-numeric: tabular-nums; opacity: .8; font-size: 14px; }
+  #loader p { margin: 0; opacity: .6; font-size: 14px; max-width: 460px; line-height: 1.5; }
+  #err { color: #ff7b7b; display: none; opacity: 1 !important; }
+  #back { position: fixed; left: 12px; top: 12px; z-index: 5; color: #f3ead8; text-decoration: none; font-size: 14px; opacity: .75; }
+</style>
+</head>
+<body>
+<div id="frame"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
+<div id="loader">
+  <h1>Bead Sort: Mosaic Master</h1>
+  <div id="bar"><div id="fill"></div></div>
+  <div id="pct">Yükleniyor… 0%</div>
+  <p>İlk açılış yaklaşık 29 MB indirir; sonraki açılışlar hızlıdır.</p>
+  <p id="err"></p>
+</div>
+<a id="back" href="../">← Oyunlar</a>
+<script>
+  var frame = document.getElementById("frame"), canvas = document.getElementById("unity-canvas");
+  var mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  function fit() {
+    var w = innerWidth, h = innerHeight;
+    if (!(mobile && h > w)) { var r = 9 / 16; if (w / h > r) w = Math.round(h * r); else h = Math.round(w / r); }
+    frame.style.width = w + "px"; frame.style.height = h + "px";
+  }
+  addEventListener("resize", fit); fit();
+  var fill = document.getElementById("fill"), pct = document.getElementById("pct"), loader = document.getElementById("loader");
+  var config = {
+    dataUrl: "Build/WebGL.data.unityweb", frameworkUrl: "Build/WebGL.framework.js.unityweb", codeUrl: "Build/WebGL.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets", companyName: "Rue Games", productName: "Bead Sort: Mosaic Master", productVersion: "test",
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, mobile ? 2 : 1.5),
+  };
+  var s = document.createElement("script");
+  s.src = "Build/WebGL.loader.js";
+  s.onload = function () {
+    createUnityInstance(canvas, config, function (p) {
+      fill.style.width = (p * 100) + "%";
+      pct.textContent = "Yükleniyor… " + Math.round(p * 100) + "%";
+    }).then(function () {
+      loader.style.opacity = 0;
+      setTimeout(function () { loader.style.display = "none"; document.getElementById("back").style.display = "none"; }, 450);
+      canvas.focus();
+    }).catch(function (m) {
+      var e = document.getElementById("err"); e.style.display = "block"; e.textContent = "Oyun açılamadı: " + m;
+    });
+  };
+  document.body.appendChild(s);
+</script>
+</body>
+</html>
