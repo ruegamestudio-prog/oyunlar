@@ -1,0 +1,167 @@
+{
+ "asphalt_02": {
+  "avg": [
+   0.3551,
+   0.3526,
+   0.332
+  ],
+  "diff": true,
+  "size": 1024,
+  "nor": true,
+  "arm": true
+ },
+ "bark_platanus": {
+  "avg": [
+   0.338,
+   0.2804,
+   0.2353
+  ],
+  "diff": true,
+  "size": 1024,
+  "nor": true,
+  "arm": true
+ },
+ "beige_wall_001": {
+  "avg": [
+   0.6225,
+   0.5536,
+   0.4691
+  ],
+  "diff": true,
+  "size": 1024,
+  "nor": true,
+  "arm": true
+ },
+ "beige_wall_002": {
+  "avg": [
+   0.5138,
+   0.4337,
+   0.335
+  ],
+  "diff": true,
+  "size": 1024,
+  "nor": true,
+  "arm": true
+ },
+ "brick_wall_001": {
+  "avg": [
+   0.3929,
+   0.2917,
+   0.2355
+  ],
+  "diff": true,
+  "size": 1024,
+  "nor": true,
+  "arm": true
+ },
+ "brown_leather": {
+  "avg": [
+   0.3178,
+   0.1785,
+   0.0621
+  ],
+  "diff": true,
+  "size": 1024,
+  "nor": true,
+  "arm": true
+ },
+ "ceiling_interior": {
+  "avg": [
+   0.4842,
+   0.4336,
+   0.3967
+  ],
+  "diff": true,
+  "size": 1024,
+  "nor": true,
+  "arm": true
+ },
+ "concrete_pavement": {
+  "avg": [
+   0.4996,
+   0.4564,
+   0.402
+  ],
+  "diff": true,
+  "size": 1024,
+  "nor": true,
+  "arm": true
+ },
+ "granite_tile_02": {
+  "avg": [
+   0.3843,
+   0.3116,
+   0.2572
+  ],
+  "diff": true,
+  "size": 1024,
+  "nor": true,
+  "arm": true
+ },
+ "herringbone_parquet": {
+  "avg": [
+   0.5722,
+   0.4388,
+   0.302
+  ],
+  "diff": true,
+  "size": 2048,
+  "nor": true,
+  "arm": true
+ },
+ "leafy_grass": {
+  "avg": [
+   0.5919,
+   0.515,
+   0.3499
+  ],
+  "diff": true,
+  "size": 1024,
+  "nor": true,
+  "arm": true
+ },
+ "marble_01": {
+  "avg": [
+   0.7136,
+   0.6037,
+   0.4836
+  ],
+  "diff": true,
+  "size": 2048,
+  "nor": true,
+  "arm": true
+ },
+ "oak_veneer_01": {
+  "avg": [
+   0.6321,
+   0.4944,
+   0.3431
+  ],
+  "diff": true,
+  "size": 1024,
+  "nor": true,
+  "arm": true
+ },
+ "old_wooden_floor_02": {
+  "avg": [
+   0.3186,
+   0.1932,
+   0.0451
+  ],
+  "diff": true,
+  "size": 2048,
+  "nor": true,
+  "arm": true
+ },
+ "patterned_paving": {
+  "avg": [
+   0.3461,
+   0.3265,
+   0.3037
+  ],
+  "diff": true,
+  "size": 1024,
+  "nor": true,
+  "arm": true
+ }
+}
